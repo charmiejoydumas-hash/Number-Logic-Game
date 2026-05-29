@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>NUMBER LOGIC PUZZLE - Chill Edition</title>
+    <!-- YOUR CUSTOM ICON -->
+    <link rel="icon" type="image/png" href="icon-72x72.png">
+    <link rel="icon" type="image/png" href="icon-122x120.png">
+    <link rel="icon" type="image/png" href="icon-185x180.png">
+    <link rel="icon" type="image/png" href="icon-364x356.png">
+
+    <!-- For iPhone/iOS home screen -->
+    <link rel="apple-touch-icon" href="icon-72x72.png">
+    <link rel="apple-touch-icon" href="icon-122x120.png">
+    <link rel="apple-touch-icon" href="icon-185x180.png">
+    <link rel="apple-touch-icon" href="icon-364x356.png">
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #f9f3e6 0%, #fff5e8 100%);
+            font-family: 'Segoe UI', 'Poppins', 'Orbitron', monospace;
+            overflow-x: hidden;
+            touch-action: manipulation;
+            transition: background 0.3s, color 0.2s;
+        }
+
+        body.dark {
+            background: linear-gradient(135deg, #1a2635 0%, #0d1420 100%);
+        }
+
+        body.dark, 
+        body.dark .glass-card,
+        body.dark .modal-content,
+        body.dark .numbers-badge,
+        body.dark .streak-combo,
+        body.dark button,
+        body.dark input,
+        body.dark .math-input,
+        body.dark select,
+        body.dark .profile-item,
+        body.dark .instruction-steps,
+        body.dark .close-modal,
+        body.dark h1, body.dark h2, body.dark h3,
+        body.dark label,
+        body.dark #playerInfoGame,
+        body.dark #gameScore, body.dark #gameLevel, body.dark #gameTime,
+        body.dark .timer-warning,
+        body.dark #feedbackMsg,
+        body.dark .setting-row label,
+        body.dark .profile-list,
+        body.dark .difficulty-badge,
+        body.dark .form-row label,
+        body.dark p, body.dark span, body.dark li, body.dark div:not(.glass-card) {
+            color: #f0f3fa !important;
+        }
+
+        body.dark .glass-card {
+            background: rgba(12, 20, 32, 0.96) !important;
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(100, 160, 230, 0.5);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        body.dark button {
+            background: linear-gradient(135deg, #1e3a6b, #0f2a4a);
+            color: #eef5ff;
+            border: 1px solid rgba(100, 160, 240, 0.6);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+        body.dark .primary-btn {
+            background: linear-gradient(135deg, #2a7f3e, #146b2e);
+            color: white;
+            box-shadow: 0 4px 0 #0a3716;
+            border: none;
+        }
+
+        body.dark input, body.dark .math-input, body.dark select {
+            background: #0a1122;
+            border: 2px solid #3a6ea5;
+            color: #ffffff;
+            caret-color: #ffaa66;
+        }
+        body.dark input::placeholder {
+            color: #aab9e6;
+            opacity: 0.9;
+        }
+        body.dark .math-input:focus {
+            border-color: #ffaa66;
+            outline: none;
+            box-shadow: 0 0 8px #ffaa66aa;
+        }
+        body.dark .numbers-badge {
+            background: rgba(20, 30, 55, 0.9);
+            color: #ffdd99 !important;
+            text-shadow: 0 0 3px #ffaa33;
+            letter-spacing: 4px;
+        }
+        body.dark .modal-content {
+            background: #0e1625e6;
+            backdrop-filter: blur(12px);
+            border: 1px solid #4a72a5;
+            color: #f0f3fc;
+        }
+        body.dark .instruction-steps,
+        body.dark .profile-list,
+        body.dark .profile-item {
+            background: #101a2c;
+            color: #eef3ff;
+        }
+        body.dark .profile-item {
+            background: #162237;
+            border: 1px solid #2c4a7a;
+        }
+        body.dark .timer-container {
+            background: #1f2c44;
+        }
+        body.dark .timer-progress {
+            background: linear-gradient(90deg, #3ecf6e, #ffbc4a);
+        }
+        body.dark .streak-combo {
+            background: #d68b1ce6;
+            color: #1e1a0c !important;
+            text-shadow: none;
+        }
+        body.dark #feedbackMsg {
+            color: #ffcf9a !important;
+            font-weight: bold;
+        }
+        body.dark .timer-warning {
+            color: #ff7755 !important;
+        }
+        body.dark #gameScore, body.dark #gameLevel, body.dark #gameTime {
+            font-weight: 800;
+            color: #ffe0aa !important;
+        }
+        body.dark .floating-points {
+            color: #ffd966;
+            text-shadow: 0 0 5px #000;
+        }
+        body.dark .modal .button-group button {
+            background: linear-gradient(135deg, #25476e, #183458);
+            color: #f0f5ff;
+        }
+        body.dark .splash-sub {
+            background: rgba(0, 0, 0, 0.6);
+            color: #ffddbb;
+        }
+        body.dark .click-prompt {
+            background: rgba(0, 0, 0, 0.5);
+            color: #ffdd99;
+        }
+
+        /* DARK MODE LEADERBOARD ENHANCEMENTS */
+        body.dark .leaderboard-table {
+            background: rgba(15, 25, 45, 0.9);
+            border-radius: 28px;
+            overflow: hidden;
+        }
+        body.dark .leaderboard-table th {
+            background: rgba(35, 55, 85, 0.8);
+            color: #ffdd99;
+            font-weight: 800;
+            border-bottom: 2px solid #5a7aae;
+        }
+        body.dark .leaderboard-table td {
+            border-bottom: 1px solid #2a3a5a;
+            color: #eef3fc;
+        }
+        body.dark .leaderboard-rank {
+            color: #ffbc6a;
+            font-weight: bold;
+        }
+        body.dark .leaderboard-difficulty {
+            background: #2a4a6a;
+            color: #ffddbb;
+            border-radius: 40px;
+            padding: 3px 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        body.dark .empty-leaderboard {
+            color: #ffdd99;
+            background: rgba(20, 30, 50, 0.6);
+            border-radius: 40px;
+            padding: 20px;
+        }
+
+        /* STATS PANEL */
+        .stats-dashboard {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .stat-block {
+            background: rgba(255, 245, 230, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 1.2rem 1rem;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 200, 100, 0.3);
+        }
+        body.dark .stat-block {
+            background: rgba(20, 35, 60, 0.65);
+            border-color: #3e6290;
+        }
+        .stat-block-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1rem;
+            padding-left: 12px;
+            border-left: 5px solid #ffb347;
+        }
+        body.dark .stat-block-title {
+            border-left-color: #ffbc6a;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 1rem;
+        }
+        .stat-item {
+            background: rgba(255, 250, 240, 0.7);
+            border-radius: 1.6rem;
+            padding: 0.9rem 0.6rem;
+            text-align: center;
+            transition: transform 0.1s, box-shadow 0.2s;
+            backdrop-filter: blur(2px);
+        }
+        body.dark .stat-item {
+            background: rgba(30, 50, 85, 0.7);
+        }
+        .stat-item:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 245, 225, 0.9);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+        }
+        body.dark .stat-item:hover {
+            background: rgba(45, 70, 105, 0.85);
+        }
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #e57c1f;
+            letter-spacing: -0.5px;
+        }
+        body.dark .stat-number {
+            color: #ffbc6a;
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            opacity: 0.8;
+            margin-top: 6px;
+        }
+        .stat-sub {
+            font-size: 0.7rem;
+            font-weight: 500;
+            margin-top: 4px;
+            color: #b6753a;
+        }
+        body.dark .stat-sub {
+            color: #e2bc86;
+        }
+        .session-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            background: rgba(255, 240, 215, 0.5);
+            border-radius: 1.8rem;
+            padding: 0.9rem 1rem;
+            margin-top: 0.5rem;
+        }
+        .session-item {
+            flex: 1;
+            text-align: center;
+            min-width: 90px;
+        }
+        @media (max-width: 550px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.8rem;
+            }
+            .stat-number {
+                font-size: 1.4rem;
+            }
+            .session-item {
+                min-width: 70px;
+            }
+        }
+
+        .store-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .store-item {
+            background: rgba(255,245,215,0.7);
+            border-radius: 40px;
+            padding: 16px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        body.dark .store-item {
+            background: rgba(20, 40, 65, 0.8);
+        }
+        .store-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .store-title {
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+        .store-desc {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+        .setting-category {
+            background: rgba(0,0,0,0.03);
+            border-radius: 32px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+        }
+        body.dark .setting-category {
+            background: rgba(255,255,255,0.05);
+        }
+        .setting-category h4 {
+            margin: 0 0 14px 0;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #c96f1e;
+            border-left: 4px solid #ffb347;
+            padding-left: 12px;
+        }
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 12px 0;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 28px;
+            overflow: hidden;
+            background: rgba(255, 250, 235, 0.7);
+            backdrop-filter: blur(4px);
+        }
+        .leaderboard-table th,
+        .leaderboard-table td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 200, 120, 0.3);
+        }
+        .leaderboard-table th {
+            background: rgba(255, 215, 150, 0.5);
+            font-weight: 800;
+        }
+        .leaderboard-rank {
+            font-weight: bold;
+            width: 55px;
+            color: #ff9f4a;
+        }
+        .leaderboard-difficulty {
+            background: #ffebcd;
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+        }
+        .empty-leaderboard {
+            text-align: center;
+            padding: 30px;
+            font-style: italic;
+        }
+
+        /* ACHIEVEMENTS */
+        .achievements-container {
+            width: 100%;
+        }
+        .achievements-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding: 0.75rem;
+            background: rgba(255, 235, 190, 0.4);
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        body.dark .achievements-header {
+            background: rgba(40, 60, 100, 0.4);
+        }
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin: 0.5rem 0 1rem;
+        }
+        .achievement-card {
+            background: rgba(255, 248, 230, 0.9);
+            backdrop-filter: blur(2px);
+            border-radius: 1.8rem;
+            padding: 1rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 190, 80, 0.4);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+        body.dark .achievement-card {
+            background: rgba(25, 40, 65, 0.85);
+            border-color: #4a6d8e;
+        }
+        .achievement-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        .achievement-unlocked {
+            border-left: 8px solid #f5b042;
+            background: linear-gradient(115deg, #fff6e8, #fff0dc);
+        }
+        body.dark .achievement-unlocked {
+            border-left-color: #ffb347;
+            background: linear-gradient(115deg, #1e334e, #16273e);
+        }
+        .achievement-locked {
+            border-left: 8px solid #a0a0a0;
+            opacity: 0.85;
+            filter: grayscale(0.08);
+        }
+        .achievement-icon {
+            font-size: 2.7rem;
+            min-width: 65px;
+            text-align: center;
+        }
+        .achievement-info {
+            flex: 1;
+        }
+        .achievement-title {
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: -0.2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+        .achievement-status {
+            font-size: 0.7rem;
+            background: #2c5a2e;
+            color: #f9f3cf;
+            padding: 3px 12px;
+            border-radius: 60px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        body.dark .achievement-status {
+            background: #5e8442;
+            color: #faf0c5;
+        }
+        .achievement-status-locked {
+            background: #7a6a5c;
+        }
+        body.dark .achievement-status-locked {
+            background: #4d4f5a;
+        }
+        .achievement-desc {
+            font-size: 0.75rem;
+            opacity: 0.85;
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+        .achievement-badge-check {
+            font-size: 1.6rem;
+            min-width: 40px;
+            text-align: center;
+        }
+        @media (max-width: 640px) {
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+            .achievement-card {
+                padding: 0.9rem;
+            }
+            .achievement-icon {
+                font-size: 2rem;
+                min-width: 50px;
+            }
+        }
+
+        /* Splash and other base styles */
+        #splashScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #ffefcf, #ffdeae);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            cursor: pointer;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+        body.dark #splashScreen {
+            background: radial-gradient(circle at center, #0b0f1c, #02050c);
+        }
+        .splash-logo {
+            text-align: center;
+            animation: gentlePop 1.2s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+        }
+        @keyframes gentlePop {
+            0% { transform: scale(0.7); opacity: 0; }
+            70% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .splash-icon {
+            font-size: 5.5rem;
+            filter: drop-shadow(0 12px 20px rgba(0,0,0,0.3));
+            margin-bottom: 16px;
+            animation: floatGlow 2.5s infinite alternate;
+        }
+        @keyframes floatGlow {
+            0% { text-shadow: 0 0 5px #ffaa33, transform: translateY(0px); }
+            100% { text-shadow: 0 0 25px #ffdd77, transform: translateY(-8px); }
+        }
+        .splash-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c25b1a, #ffb347, #ffdd99);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 8px 0;
+        }
+        .splash-sub {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #cb7b3c;
+            background: rgba(255,245,215,0.7);
+            backdrop-filter: blur(4px);
+            padding: 6px 20px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+        .click-prompt {
+            margin-top: 55px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            background: rgba(0,0,0,0.25);
+            padding: 8px 24px;
+            border-radius: 60px;
+            backdrop-filter: blur(8px);
+            color: #55401c;
+            animation: pulseHint 1.4s infinite;
+        }
+        @keyframes pulseHint {
+            0% { opacity: 0.5; transform: scale(0.96);}
+            100% { opacity: 1; transform: scale(1);}
+        }
+        #splashScreen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .timer-container {
+            background: #e0c8a8;
+            border-radius: 60px;
+            height: 8px;
+            margin: 6px 0 12px 0;
+            overflow: hidden;
+            width: 100%;
+        }
+        .timer-progress {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #3bb85b, #ffb347);
+            border-radius: 60px;
+            transition: width 0.1s linear;
+        }
+        .timer-warning .timer-progress {
+            background: #ff6644;
+            animation: pulseWarning 0.5s infinite alternate;
+        }
+        @keyframes pulseWarning {
+            from { opacity: 0.7; }
+            to { opacity: 1; background: #ff3300; }
+        }
+
+        #app {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 16px;
+            box-sizing: border-box;
+            animation: fadeUp 0.3s ease;
+        }
+        .screen.active {
+            display: block;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .glass-card {
+            background: rgba(255, 250, 240, 0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            border: 1px solid rgba(255, 200, 100, 0.5);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(255, 215, 120, 0.3);
+            width: 100%;
+        }
+        button {
+            background: linear-gradient(135deg, #ffd966, #ffb347);
+            border: none;
+            color: #2d2b1f;
+            font-weight: bold;
+            border-radius: 60px;
+            padding: 10px 18px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.1s linear;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        button:active { transform: scale(0.96); filter: brightness(0.96); }
+        .primary-btn {
+            background: linear-gradient(135deg, #3bb85b, #1f8f3a);
+            color: white;
+            box-shadow: 0 6px 0 #0a551a;
+        }
+        input, .math-input, select {
+            background: #fffef7;
+            border: 2px solid #ffcd94;
+            border-radius: 56px;
+            padding: 12px 18px;
+            font-family: monospace;
+            font-weight: bold;
+            width: 100%;
+        }
+        .numbers-badge {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffe6c4, #ffd9a5);
+            border-radius: 60px;
+            padding: 12px;
+            text-align: center;
+            letter-spacing: 6px;
+        }
+        .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .flex-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+            z-index: 2000; display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: 0.2s;
+        }
+        .modal.active { opacity: 1; visibility: visible; }
+        .modal-content {
+            background: #fff9ef; border-radius: 56px; max-width: 90%; width: 680px;
+            max-height: 85vh; overflow-y: auto; padding: 24px;
+            border: 1px solid #ffc285; box-shadow: 0 30px 40px rgba(0,0,0,0.4);
+        }
+        .close-modal { float: right; background: none; font-size: 26px; cursor: pointer; color: #b55a1a; }
+        .button-group { display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+        .instruction-steps { background: #f4efe0; border-radius: 40px; padding: 12px; margin: 10px 0; }
+        .profile-list { max-height: 200px; overflow-y: auto; margin: 12px 0; background: #fff0e0; border-radius: 32px; padding: 8px; }
+        .profile-item { padding: 10px 12px; margin: 6px 0; background: #fff6ea; border-radius: 40px; cursor: pointer; font-weight: bold; }
+        .timer-warning { color: #ff3a00; font-weight: bold; animation: pulse 0.8s infinite; }
+        @keyframes pulse { 0% { text-shadow: 0 0 0px red; opacity: 1; } 100% { text-shadow: 0 0 8px #ff884d; opacity: 0.9; } }
+        .streak-combo { background: #f7b32bcc; border-radius: 40px; padding: 5px 12px; font-weight: bold; }
+        .title-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        .title-container h1 { margin: 0; flex: 1; }
+        .game-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .game-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .title-container h1 { font-size: 1.9rem; }
+        @media (max-width: 680px) {
+            .screen { padding: 10px; }
+            .glass-card { border-radius: 28px; }
+            .title-container h1 { font-size: 1.6rem; } 
+            .numbers-badge { font-size: 1.2rem; letter-spacing: 3px; padding: 8px; }
+            .grid-2col { gap: 8px; }
+            button { padding: 8px 12px; font-size: 0.8rem; }
+            .modal-content { padding: 16px; }
+            .stat-number { font-size: 1.2rem; }
+        }
+        .floating-points {
+            position: fixed;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #2ecc71;
+            text-shadow: 0 0 6px white;
+            pointer-events: none;
+            z-index: 9999;
+            animation: floatUp 0.8s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.7); opacity: 1; }
+            100% { transform: translateY(-60px) scale(1.3); opacity: 0; }
+        }
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+        }
+        .sound-toggle {
+            background: rgba(0,0,0,0.2);
+            box-shadow: none;
+            font-size: 1.2rem;
+            padding: 6px 12px;
+            border-radius: 60px;
+        }
+        body.dark .sound-toggle {
+            background: rgba(255,255,255,0.15);
+        }
+        .pause-message {
+            text-align: center;
+            background: rgba(255, 235, 190, 0.5);
+            border-radius: 2rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: #b45f2b;
+            font-weight: 500;
+        }
+        body.dark .pause-message {
+            background: rgba(60, 80, 120, 0.5);
+            color: #ffddbb;
+        }
+        .achievement-detail-modal .modal-content {
+            text-align: center;
+        }
+        .achievement-detail-icon {
+            font-size: 4rem;
+            margin: 0.5rem 0;
+        }
+        .achievement-detail-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+        }
+        .achievement-detail-desc {
+            font-size: 1rem;
+            margin: 1rem 0;
+            line-height: 1.4;
+        }
+        .reload-account-btn, .create-account-btn {
+            background: linear-gradient(135deg, #5f7f5e, #476b44);
+            color: white;
+            box-shadow: 0 3px 0 #1e3a1a;
+        }
+        body.dark .reload-account-btn, body.dark .create-account-btn {
+            background: linear-gradient(135deg, #3b5e3a, #1e4a1c);
+        }
+        .show-password-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+            font-size: 0.85rem;
+        }
+        .show-password-row input {
+            width: auto;
+            margin: 0;
+            transform: scale(1.1);
+        }
+        .show-password-row label {
+            cursor: pointer;
+            font-weight: normal;
+        }
+        .alert-modal .modal-content {
+            max-width: 400px;
+            text-align: center;
+        }
+        .reload-password-input {
+            width: 100%;
+            margin: 1rem 0;
+        }
+        #confirmModal .modal-content p {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+            white-space: pre-line;
+            text-align: center;
+        }
+        #confirmModal h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            color: #e67e22;
+        }
+        body.dark #confirmModal h3 {
+            color: #ffbc6a;
+        }
+    </style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+<div id="splashScreen">
+    <div class="splash-logo">
+        <div class="splash-title">NUMBER LOGIC GAME</div>
+        <div class="splash-title" style="font-size: 2rem;">PUZZLE</div>
+        <div class="splash-sub">⚡ Equation Master ⚡</div>
+        <div class="click-prompt">CLICK ANYWHERE TO ENTER</div>
+    </div>
+</div>
+
+<div id="app">
+    <div id="menuScreen" class="screen active">
+        <div class="glass-card" style="padding: 28px 20px; text-align: center;">
+            <div class="title-container">
+                <h1>NUMBER LOGIC GAME</h1>
+            </div>
+            <p style="color:#a1662f;">Equation Master</p>
+            <div class="flex-row" style="margin-top: 20px;">
+                <button id="menuSettingsBtn">SETTINGS</button><button id="menuStatsBtn">STATS</button>
+                <button id="menuProfileBtn">PROFILE</button><button id="menuAchievementsBtn">ACHIEVEMENTS</button>
+            </div>
+            <div style="margin: 28px 0 18px;"><button id="playBtn" class="primary-btn" style="font-size:1.9rem; padding: 16px 30px;">PLAY</button></div>
+            <div class="grid-2col" style="gap: 12px;">
+                <button id="dailyBtn">DAILY PUZZLE</button><button id="tutorialBtn">TUTORIAL</button>
+                <button id="leaderboardBtn">LEADERBOARD</button><button id="storeBtn">STORE</button>
+            </div>
+            <div class="flex-row" style="margin-top: 15px; gap: 12px;">
+                <button id="explicitCreateAccountBtn" class="create-account-btn">CREATE ACCOUNT</button>
+                <button id="reloadAccountBtn" class="reload-account-btn"> RELOAD ACCOUNT</button>
+            </div>
+            <div style="margin-top: 20px; background:#ffefcfaa; border-radius: 40px; padding: 8px;">
+                <span id="welcomeUserDisplay">Welcome, Challenger!</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameScreen" class="screen">
+        <div class="glass-card" style="padding: 16px;">
+            <div class="game-top-bar">
+                <button id="gameMenuBtn">MENU</button>
+                <span id="playerInfoGame" style="font-weight:bold;"></span>
+                <div class="game-actions">
+                    <button id="gameSoundToggle" class="sound-toggle" title="Toggle SFX">🔊</button>
+                    <button id="gameSettingsBtn">Settings</button>
+                </div>
+            </div>
+            <div class="flex-row" style="justify-content:space-between; margin: 12px 0;">
+                <span>SCORE: <b id="gameScore">0</b></span>
+                <span>LEVEL: <b id="gameLevel">1</b></span>
+                <span>TIME: <b id="gameTime">30</b></span>
+                <span class="streak-combo">COMBO: <b id="comboCount">1</b>x</span>
+            </div>
+            <div class="timer-container"><div id="timerProgress" class="timer-progress" style="width: 100%;"></div></div>
+            <div class="numbers-badge" style="margin: 12px 0;" id="numbersDisplay">Numbers: --</div>
+            <div style="font-size: 1.6rem; text-align:center; font-weight:bold;" id="targetDisplay">Target: --</div>
+            <input type="text" id="equationInput" class="math-input" style="width:100%; margin:16px 0;" placeholder="e.g., 12*3+6" autocomplete="off">
+            <div class="grid-2col">
+                <button id="checkBtn">CHECK</button><button id="clearBtn">CLEAR</button>
+                <button id="hintBtn">HINT</button><button id="newNumbersBtn">NEW</button>
+            </div>
+            <div id="feedbackMsg" style="margin: 12px 0; min-height: 50px; font-weight:bold; text-align:center;"></div>
+            <div class="flex-row" style="margin-top: 8px;">
+                <button id="pauseGameBtn">PAUSE</button><button id="historyBtn">HISTORY</button>
+                <button id="profileGameBtn">PROFILE</button><button id="quitGameBtn">QUIT</button>
+            </div>
+            <div id="powerupBar" class="flex-row" style="justify-content:center; margin-top: 10px;"></div>
+        </div>
+    </div>
+
+    <!-- MODALS (daily reward modal removed) -->
+    <div id="registerModal" class="modal"><div class="modal-content"><span class="close-modal" data-modal="registerModal">✖</span><h2>REGISTER</h2><div class="form-row"><label>Username</label><input id="regName" placeholder="Enter username"></div><div class="form-row"><label>Email</label><input id="regEmail" placeholder="example@gmail.com"></div><div class="form-row"><label>Age</label><input id="regAge" type="number" placeholder="5-100"></div><div class="form-row"><label>Password</label><input id="regPassword" type="password" placeholder="Create password"></div><div class="show-password-row"><input type="checkbox" id="showRegPwd"><label for="showRegPwd">Show password</label></div><div class="difficulty-badge" id="difficultyPreview">Enter age to see difficulty</div><div class="button-group"><button id="registerBtn" class="primary-btn">REGISTER & PLAY</button><button id="loadProfileBtnOpen">LOAD PROFILE</button></div></div></div>
+    <div id="loadProfileModal" class="modal"><div class="modal-content"><span class="close-modal" data-modal="loadProfileModal">✖</span><h2>LOAD PROFILE</h2><input id="loadUsernameInput" placeholder="Username" list="profileDatalist"><datalist id="profileDatalist"></datalist><div class="form-row" style="margin-top:12px;"><label>Password</label><input id="loadPasswordInput" type="password" placeholder="Account password"></div><div class="show-password-row"><input type="checkbox" id="showLoadPwd"><label for="showLoadPwd">Show password</label></div><div id="existingProfilesList" class="profile-list">Loading...</div><div class="button-group"><button id="confirmLoadBtn" class="primary-btn">LOAD & PLAY</button><button id="cancelLoadBtn">CANCEL</button></div></div></div>
+    <div id="settingsModal" class="modal"><div class="modal-content"><span class="close-modal" data-modal="settingsModal">✖</span><h2>ADVANCED SETTINGS</h2><div class="setting-category"><h4>AUDIO</h4><div class="setting-row"><label>SFX Volume</label><input type="range" id="sfxVolumeSlider" min="0" max="100" value="100"></div><div class="setting-row"><label>Music Volume</label><input type="range" id="musicVolumeSlider" min="0" max="100" value="100"></div></div><div class="setting-category"><h4> GAMEPLAY</h4><div class="setting-row"><label> Strict Mode</label><input type="checkbox" id="strictToggle" checked></div><div class="setting-row"><label>Hints Enabled</label><input type="checkbox" id="hintsToggle" checked></div><div class="setting-row"><label>Timer Speed</label><input type="range" id="timerSpeedSlider" min="0.5" max="2.0" step="0.1" value="1.0"><span id="speedVal">1.0</span></div><div class="setting-row"><label> Manual Difficulty</label><select id="manualDifficulty"><option value="">Auto (age-based)</option><option value="Very Easy">Very Easy</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option><option value="Expert">Expert</option><option value="Master">Master</option></select></div></div><div class="setting-category"><h4>EXTRA</h4><div class="setting-row"><label> Dark Mode</label><input type="checkbox" id="darkToggle"></div><div class="setting-row"><label>Confirm Actions</label><input type="checkbox" id="confirmActionsToggle" checked></div><div class="setting-row"><label> Vibration</label><input type="checkbox" id="vibrationToggle" checked></div></div><button id="saveSettingsBtn" class="primary-btn">SAVE ALL</button></div></div>
+    <div id="storeModal" class="modal"><div class="modal-content"><span class="close-modal" data-modal="storeModal">✖</span><h2>POWER-UP STORE</h2><div class="store-grid"><div class="store-item"><div class="store-info"><span class="store-title">Double Points</span><span class="store-desc">Next correct answer gives 2x points</span></div><button id="buyDoublePoints" class="primary-btn">50 pts</button></div><div class="store-item"><div class="store-info"><span class="store-title">Extra Time +10s</span><span class="store-desc">Add 10 seconds to the timer</span></div><button id="buyExtraTime" class="primary-btn">30 pts</button></div><div class="store-item"><div class="store-info"><span class="store-title">Free Hint</span><span class="store-desc">Get a hint without penalty</span></div><button id="buyHintFree" class="primary-btn">20 pts</button></div></div><div class="button-group"><button class="close-modal-btn primary-btn">CLOSE</button></div></div></div>
+    <div id="leaderboardModal" class="modal"><div class="modal-content"><span class="close-modal" data-modal="leaderboardModal">✖</span><h2>LEADERBOARD · TOP MINDS</h2><div id="leaderboardList" style="max-height:55vh; overflow-y:auto;"></div><div class="button-group"><button class="close-modal-btn primary-btn">CLOSE</button></div></div></div>
+    <div id="statsModal" class="modal"><div class="modal-content"><span class="close-modal" data-modal="statsModal">✖</span><h2>PLAYER STATISTICS</h2><div id="statsContent" class="stats-dashboard"></div><div class="button-group"><button id="resetProgressBtn" style="background:#c15757;"> Reset Progress</button><button id="reloadAccountFromStatsBtn" class="reload-account-btn" style="background:#5f7f5e;">Reload Account</button><button class="close-modal-btn primary-btn">CLOSE</button></div></div></div>
+    <div id="achievementsModal" class="modal"><div class="modal-content"><span class="close-modal" data-modal="achievementsModal">✖</span><h2>ACHIEVEMENTS</h2><div id="achievementsList" class="achievements-container"></div><div class="button-group"><button class="close-modal-btn primary-btn">CLOSE</button></div></div></div>
+    <div id="achievementDetailModal" class="modal achievement-detail-modal"><div class="modal-content"><span class="close-modal" data-modal="achievementDetailModal">✖</span><div id="achievementDetailContent"></div><div class="button-group"><button class="close-modal-btn primary-btn">GOT IT</button></div></div></div>
+    <div id="hintModal" class="modal"><div class="modal-content"><span class="close-modal" data-modal="hintModal">✖</span><h3>HINT</h3><p id="hintText">...</p><button id="closeHintBtn" class="primary-btn">GOT IT</button></div></div>
+    <div id="timeoutModal" class="modal"><div class="modal-content"><span class="close-modal" data-modal="timeoutModal">✖</span><h2>TIME EXPIRED!</h2><p>Retry this level with fresh numbers</p><button id="retryLevelBtn" class="primary-btn">RETRY LEVEL</button></div></div>
+    <div id="instructionsModal" class="modal"><div class="modal-content"><span class="close-modal" data-modal="instructionsModal">✖</span><h2> GAME INSTRUCTIONS</h2><div class="instruction-steps"><strong> GOAL:</strong> Use given numbers with + - * / to reach TARGET.<br><br><strong> RULES:</strong><br>• Strict Mode: use at least one given number.<br>• Combo multiplier grows with consecutive correct answers.<br>• Power-ups in STORE.<br><br><strong>CONTROLS:</strong><br> CHECK - Submit equation<br> CLEAR - Reset input<br>HINT - Shows possible solution<br> NEW - Fresh numbers<br>⏸ PAUSE - Stop timer<br><br><strong> ACHIEVEMENTS:</strong> 100+ score, 3x combo, ≤5 sec left, and now REACH LEVEL 10!</div><div class="button-group"><button id="tutorialOkBtn" class="primary-btn"> OK</button><button id="startGameConfirmBtn" class="primary-btn">✓ START PUZZLE</button></div></div></div>
+    <div id="confirmModal" class="modal"><div class="modal-content"><h3 id="confirmTitle">Confirm</h3><p id="confirmMsg"></p><div class="button-group"><button id="confirmYes">Yes</button><button id="confirmNo">No</button></div></div></div>
+    <div id="pauseModal" class="modal"><div class="modal-content"><span class="close-modal" data-modal="pauseModal">✖</span><h2>PAUSED</h2><div class="pause-message">Take a deep breath. Your game is safely paused.<br>The timer and your progress are on hold.<br>Click <strong>RESUME</strong> to continue solving equations, or <strong>QUIT</strong> to return to the main menu.</div><div class="button-group"><button id="resumeGameBtn" class="primary-btn">RESUME</button><button id="pauseQuitBtn">QUIT</button></div></div></div>
+    <div id="historyModal" class="modal"><div class="modal-content"><span class="close-modal" data-modal="historyModal">✖</span><h2> ATTEMPT HISTORY</h2><div id="historyModalContent" style="max-height:300px; overflow-y:auto;"></div><button class="close-modal-btn primary-btn">CLOSE</button></div></div>
+    <div id="correctModal" class="modal"><div class="modal-content"><span class="close-modal" data-modal="correctModal">✖</span><h2 style="color:#2ecc71;"> CORRECT!</h2><div id="correctModalMsg"></div><button id="nextLevelBtn" class="primary-btn">NEXT LEVEL</button></div></div>
+    <div id="wrongModal" class="modal"><div class="modal-content"><span class="close-modal" data-modal="wrongModal">✖</span><h2 style="color:#e74c3c;"> WRONG ANSWER</h2><div id="wrongModalMsg"></div><button id="tryAgainBtn" class="primary-btn">TRY AGAIN</button></div></div>
+    <div id="reloadPasswordModal" class="modal"><div class="modal-content"><span class="close-modal" data-modal="reloadPasswordModal">✖</span><h2>Reload Account</h2><p>Enter your password to reload account <strong id="reloadUsernameDisplay"></strong></p><input type="password" id="reloadPasswordInput" class="reload-password-input" placeholder="Password" autocomplete="off"><div class="show-password-row"><input type="checkbox" id="showReloadPwd"><label for="showReloadPwd">Show password</label></div><div class="button-group"><button id="confirmReloadBtn" class="primary-btn">CONFIRM</button><button id="cancelReloadBtn">CANCEL</button></div></div></div>
+    <div id="simpleAlertModal" class="modal alert-modal"><div class="modal-content"><span class="close-modal" data-modal="simpleAlertModal">✖</span><h2 id="alertTitle">Alert</h2><p id="alertMessage"></p><div class="button-group"><button id="alertOkBtn" class="primary-btn">OK</button></div></div></div>
+
+<script>
+    // FULL GAME LOGIC - NEW ACHIEVEMENT: MARATHON MASTER (REACH LEVEL 10)
+    let currentPlayer = null, playersDB = {}, gameSettings = { soundEnabled: true, musicEnabled: true, darkMode: false, strictMode: true, hintsEnabled: true, timerSpeed: 1.0, sfxVolume: 1.0, confirmActions: true, vibrationEnabled: true, manualDifficulty: "", musicVolume: 1.0 };
+    let desiredSfxVolume = 1.0, desiredMusicVolume = 1.0;
+    let gameActive = false, paused = false, timerInterval = null;
+    let currentNumbers = [], currentTarget = 0, currentLevel = 1, currentScore = 0;
+    let timeLeft = 30, levelParams = { numRange: 20, timeLimit: 30, numbersCount: 4, pointsPerLevel: 10 };
+    let attemptsHistory = [], comboMultiplier = 1;
+    let soundCtx = null, sfxGain = null;
+    // NEW ACHIEVEMENT: marathonMaster
+    let achievements = { speedster: false, comboKing: false, centurion: false, marathonMaster: false };
+    let powerupDouble = false, powerupExtraTime = false;
+    let isDailyMode = false, userInteracted = false, dailyAlreadyCompletedToday = false;
+    let gameplayModalsCount = 0, timerPausedByModal = false;
+    let musicCtx = null, musicGain = null, musicIsPlaying = false, musicLoopTimer = null;
+
+    // --- helper to check & unlock Marathon Master (Reach Level 10)
+    function checkMarathonAchievement() {
+        if (!achievements.marathonMaster && currentLevel >= 10) {
+            achievements.marathonMaster = true;
+            saveAchievements();
+            showToast("MARATHON MASTER! Reached Level 10!");
+            playTone(880, 0.2, 'sine', 0.9);
+            if (gameSettings.vibrationEnabled && navigator.vibrate) navigator.vibrate(200);
+        }
+    }
+
+    // AUDIO FUNCTIONS
+    function pauseGameForModal() { if (gameActive && !paused && !timerPausedByModal) { gameplayModalsCount++; timerPausedByModal = true; if (timerInterval) clearInterval(timerInterval); timerInterval = null; } }
+    function resumeGameFromModal() { if (gameActive && gameplayModalsCount > 0) { gameplayModalsCount--; if (gameplayModalsCount === 0) timerPausedByModal = false; } }
+    function openModalWithPause(modalElem) { if (!modalElem) return; modalElem.classList.add("active"); pauseGameForModal(); }
+    function closeModalAndResume(modalElem) { if (modalElem) modalElem.classList.remove("active"); resumeGameFromModal(); if (gameActive && !paused && !timerPausedByModal && !timerInterval && !modalOpenCheck()) startTimer(); }
+    function modalOpenCheck() { return document.querySelectorAll(".modal.active").length > 0; }
+    function startTimer() { if(timerInterval) clearInterval(timerInterval); timerInterval = setInterval(()=>{ if(!gameActive || paused || timerPausedByModal) return; if(timeLeft<=0){ clearInterval(timerInterval); timerInterval=null; gameActive=false; playTone(440,0.3,'triangle',0.7); vibrate(); openModalWithPause(document.getElementById("timeoutModal")); } else { timeLeft--; document.getElementById("gameTime").innerText=timeLeft; let percent = (timeLeft / levelParams.timeLimit) * 100; document.getElementById("timerProgress").style.width = Math.max(0, percent) + "%"; if(timeLeft<=5) document.getElementById("gameTime").classList.add("timer-warning"); else document.getElementById("gameTime").classList.remove("timer-warning"); } },1000/gameSettings.timerSpeed); }
+    function playTone(freq, duration, type='sine', vol=0.7) { if (!gameSettings.soundEnabled || !soundCtx) return; try { const now = soundCtx.currentTime; const osc = soundCtx.createOscillator(); const gain = soundCtx.createGain(); osc.connect(gain); gain.connect(sfxGain); osc.frequency.value = freq; osc.type = type; gain.gain.value = vol; osc.start(now); gain.gain.exponentialRampToValueAtTime(0.00001, now + duration); osc.stop(now + duration); } catch(e){} }
+    function playCorrect() { playTone(523,0.15, 'sine', 0.7); setTimeout(()=>playTone(659,0.15, 'sine', 0.7),150); setTimeout(()=>playTone(784,0.3, 'sine', 0.7),300); }
+    function playWrong() { playTone(220,0.4,'sawtooth',0.6); setTimeout(()=>playTone(180,0.45,'sawtooth',0.6),50); }
+    function playClick() { playTone(880,0.08,'square',0.65); }
+    function vibrate() { if(gameSettings.vibrationEnabled && navigator.vibrate) navigator.vibrate(100); }
+    function showToast(msg,dur=1500) { let d=document.createElement("div"); d.innerText=msg; d.style.position="fixed"; d.style.bottom="20px"; d.style.left="20px"; d.style.right="20px"; d.style.background="#222222dd"; d.style.color="white"; d.style.padding="12px"; d.style.borderRadius="60px"; d.style.textAlign="center"; d.style.zIndex="9999"; d.style.backdropFilter="blur(12px)"; document.body.appendChild(d); setTimeout(()=>d.remove(),dur); }
+    function savePlayers() { localStorage.setItem("nlp_players",JSON.stringify(playersDB)); }
+    function saveSettings() { localStorage.setItem("nlp_settings",JSON.stringify(gameSettings)); applySettings(); }
+    function applySettings() { if(gameSettings.darkMode) document.body.classList.add("dark"); else document.body.classList.remove("dark"); document.getElementById("darkToggle").checked=gameSettings.darkMode; updateSFXVolume(); updateMusicVolume(); }
+    function updateSFXVolume() { if(sfxGain) sfxGain.gain.value = gameSettings.sfxVolume; }
+    function updateMusicVolume() { if(musicGain) musicGain.gain.value = gameSettings.musicVolume; }
+    function initAudio() { if (!soundCtx && gameSettings.soundEnabled) { soundCtx = new AudioContext(); sfxGain = soundCtx.createGain(); sfxGain.connect(soundCtx.destination); sfxGain.gain.value = gameSettings.sfxVolume; } }
+    const chordNotes = [[220.0,261.63,329.63],[261.63,329.63,392.0],[196.0,246.94,293.66],[164.81,196.0,246.94]];
+    let currentChordIndex = 0, currentNoteInChord = 0, noteInterval = 0.42;
+    function initMusicContext() { if (!musicCtx && gameSettings.musicEnabled) { musicCtx = new (window.AudioContext || window.webkitAudioContext)(); musicGain = musicCtx.createGain(); musicGain.connect(musicCtx.destination); musicGain.gain.value = gameSettings.musicVolume; } }
+    function playGuitarNote(freq, volume = 0.6) { if (!musicCtx || !musicIsPlaying || !gameSettings.musicEnabled) return; const now = musicCtx.currentTime; const osc = musicCtx.createOscillator(); const gainNode = musicCtx.createGain(); osc.connect(gainNode); gainNode.connect(musicGain); osc.frequency.value = freq; osc.type = "sine"; gainNode.gain.setValueAtTime(volume, now); gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 1.2); osc.start(now); osc.stop(now + 1.2); }
+    function scheduleNextNote() { if (!musicIsPlaying || !gameSettings.musicEnabled) return; const chord = chordNotes[currentChordIndex]; playGuitarNote(chord[currentNoteInChord], 0.6); currentNoteInChord++; if (currentNoteInChord >= chord.length) { currentNoteInChord = 0; currentChordIndex = (currentChordIndex + 1) % chordNotes.length; } musicLoopTimer = setTimeout(() => scheduleNextNote(), noteInterval * 1000); }
+    function startGuitarMusic() { if (!gameSettings.musicEnabled) return; if (musicLoopTimer) clearTimeout(musicLoopTimer); if (musicCtx) stopGuitarMusic(); initMusicContext(); if (!musicCtx) return; if (musicCtx.state === 'suspended') musicCtx.resume(); musicIsPlaying = true; scheduleNextNote(); }
+    function stopGuitarMusic() { musicIsPlaying = false; if (musicLoopTimer) { clearTimeout(musicLoopTimer); musicLoopTimer = null; } }
+    function loadData() { let stored=localStorage.getItem("nlp_players"); playersDB=stored?JSON.parse(stored):{}; let set=localStorage.getItem("nlp_settings"); if(set){ let s=JSON.parse(set); gameSettings={...gameSettings,...s}; desiredSfxVolume = gameSettings.sfxVolume; desiredMusicVolume = gameSettings.musicVolume; } else { gameSettings.sfxVolume = 1.0; gameSettings.musicVolume = 1.0; desiredSfxVolume = 1.0; desiredMusicVolume = 1.0; } let ach=localStorage.getItem("nlp_achievements"); if(ach){ let parsed=JSON.parse(ach); achievements = { speedster: false, comboKing: false, centurion: false, marathonMaster: false, ...parsed }; } else { achievements = { speedster: false, comboKing: false, centurion: false, marathonMaster: false }; } applySettings(); document.getElementById("sfxVolumeSlider").value=desiredSfxVolume*100; document.getElementById("musicVolumeSlider").value=desiredMusicVolume*100; document.getElementById("manualDifficulty").value=gameSettings.manualDifficulty||""; updateSoundToggleUI(); updateWelcomeDisplay(); }
+    function updateWelcomeDisplay() { const welcomeSpan = document.getElementById("welcomeUserDisplay"); if(currentPlayer) welcomeSpan.innerText = ` ${currentPlayer.username} | ${getPlayerDifficulty()}`; else welcomeSpan.innerText = "Welcome, Challenger!"; }
+    function getDifficultyByAge(age) { if(age<10) return "Very Easy"; if(age<13) return "Easy"; if(age<18) return "Medium"; if(age<25) return "Hard"; if(age<40) return "Expert"; return "Master"; }
+    function getPlayerDifficulty() { if(gameSettings.manualDifficulty) return gameSettings.manualDifficulty; return currentPlayer?currentPlayer.difficulty:"Medium"; }
+    function getParamsByDifficulty(diff,level) { let base={"Very Easy":{numRange:10,timeLimit:45,numbersCount:3,points:5},"Easy":{numRange:15,timeLimit:40,numbersCount:4,points:7},"Medium":{numRange:20,timeLimit:30,numbersCount:4,points:10},"Hard":{numRange:25,timeLimit:25,numbersCount:5,points:12},"Expert":{numRange:30,timeLimit:20,numbersCount:5,points:15},"Master":{numRange:35,timeLimit:15,numbersCount:6,points:20}}[diff]; let range=base.numRange+Math.floor(level/3)*2; let time=Math.max(12,base.timeLimit-Math.floor(level/10)); return {numRange:range,timeLimit:time,numbersCount:base.numbersCount,pointsPerLevel:base.points}; }
+    function generateNumbersAndTarget(p) { let nums=Array.from({length:p.numbersCount},()=>Math.floor(Math.random()*p.numRange)+1); let targetMin=Math.max(10,p.numbersCount*4); let targetMax=p.numRange*2; let target=Math.floor(Math.random()*(targetMax-targetMin+1)+targetMin); return {nums,target}; }
+    function evaluateExpression(expr) { expr=expr.replace(/[^0-9+\-*/()\s.]/g,''); try{ let res=Function('"use strict";return ('+expr+')')(); if(isNaN(res)||!isFinite(res)) throw new Error(); return res; } catch(e){ throw new Error("Invalid equation"); } }
+    function refreshGameNumbers() { if(isDailyMode) return; let diff=getPlayerDifficulty(); levelParams=getParamsByDifficulty(diff,currentLevel); let {nums,target}=generateNumbersAndTarget(levelParams); currentNumbers=nums; currentTarget=target; document.getElementById("numbersDisplay").innerHTML=`Numbers: ${nums.join("   ")}`; document.getElementById("targetDisplay").innerHTML=`Target: ${target}`; document.getElementById("equationInput").value=""; timeLeft=levelParams.timeLimit+(powerupExtraTime?10:0); powerupExtraTime=false; document.getElementById("gameTime").innerText=timeLeft; document.getElementById("timerProgress").style.width="100%"; if(timerInterval) clearInterval(timerInterval); if(gameActive && !paused && !timerPausedByModal && !modalOpenCheck()) startTimer(); updateGameUI(); }
+    function updateGameUI(){ document.getElementById("gameScore").innerText=currentScore; document.getElementById("gameLevel").innerText=currentLevel; document.getElementById("comboCount").innerText=comboMultiplier.toFixed(1); if(currentPlayer) document.getElementById("playerInfoGame").innerHTML=`${currentPlayer.username} | ${getPlayerDifficulty()}`; document.getElementById("powerupBar").innerHTML=powerupDouble?"DOUBLE POINTS ACTIVE!":""; }
+    function findSolution(nums,target){ for(let a of nums) if(a===target) return `${a}`; for(let i=0;i<nums.length;i++) for(let j=0;j<nums.length;j++) if(i!==j) for(let op of ['+','-','*','/']){ let expr=`${nums[i]}${op}${nums[j]}`; try{ if(evaluateExpression(expr)===target) return expr; }catch(e){} } return null; }
+    function showHint(){ if(!gameActive||!gameSettings.hintsEnabled){ showToast("Hint unavailable"); return; } let sol=findSolution(currentNumbers,currentTarget); document.getElementById("hintText").innerHTML=sol?`Try: ${sol} = ${currentTarget}`:"No simple solution. Try creative combos!"; openModalWithPause(document.getElementById("hintModal")); playTone(880,0.15,'sine',0.6); vibrate(); }
+    function checkAnswer(){ if(!gameActive||paused||modalOpenCheck()){ showToast("Game not active"); return; } let expr=document.getElementById("equationInput").value.trim(); if(!expr){ showToast("Enter equation"); return; } if(gameSettings.strictMode && !expr.match(/\d+/g)?.some(n=>currentNumbers.includes(parseInt(n)))){ document.getElementById("feedbackMsg").innerHTML="Strict mode: use at least one given number!"; playWrong(); vibrate(); return; } let value; try{ value=evaluateExpression(expr); } catch(e){ document.getElementById("feedbackMsg").innerHTML="Invalid expression"; playWrong(); vibrate(); return; } if(Math.abs(value-currentTarget)<0.0001){ let points=Math.floor(levelParams.pointsPerLevel*comboMultiplier*(powerupDouble?2:1)); let bonus=(timeLeft>levelParams.timeLimit*0.5)?Math.floor(points*0.3):0; points+=bonus; currentScore+=points; currentPlayer.totalScore=(currentPlayer.totalScore||0)+points; if(currentScore>(currentPlayer.highScore||0)) currentPlayer.highScore=currentScore; currentPlayer.totalCorrect=(currentPlayer.totalCorrect||0)+1; currentPlayer.totalAttempts=(currentPlayer.totalAttempts||0)+1; currentLevel++; // LEVEL INCREASED
+            // NEW ACHIEVEMENT CHECK: Marathon Master (Level 10)
+            checkMarathonAchievement();
+            comboMultiplier=Math.min(5,comboMultiplier+0.5); if(currentScore>=100 && !achievements.centurion){ achievements.centurion=true; showToast("Century Club!"); saveAchievements(); } if(comboMultiplier>=3 && !achievements.comboKing){ achievements.comboKing=true; showToast("Combo King!"); saveAchievements(); } if(timeLeft<=5 && !achievements.speedster){ achievements.speedster=true; showToast("Speedster!"); saveAchievements(); } currentPlayer.currentLevel=currentLevel; currentPlayer.currentScore=currentScore; savePlayers(); if(isDailyMode && !dailyAlreadyCompletedToday){ currentScore+=50; currentPlayer.totalScore+=50; if(currentScore>currentPlayer.highScore) currentPlayer.highScore=currentScore; savePlayers(); updateGameUI(); const today=new Date().toISOString().slice(0,10); localStorage.setItem(`daily_completed_${currentPlayer.username}`,today); dailyAlreadyCompletedToday=true; showToast("+50 Daily Bonus!"); } showFloatingPoints(points); triggerConfetti(); if(timerInterval) clearInterval(timerInterval); document.getElementById("correctModalMsg").innerHTML=`You earned +${points} points!<br> Combo: ${comboMultiplier.toFixed(1)}x`; openModalWithPause(document.getElementById("correctModal")); playCorrect(); vibrate(); powerupDouble=false; updateGameUI(); } else { attemptsHistory.unshift(`${expr} = ${value}`); currentPlayer.totalAttempts=(currentPlayer.totalAttempts||0)+1; comboMultiplier=Math.max(1,comboMultiplier-0.8); savePlayers(); if(timerInterval) clearInterval(timerInterval); document.getElementById("wrongModalMsg").innerHTML=`Your equation equals: ${value}<br>Target should be: ${currentTarget}`; openModalWithPause(document.getElementById("wrongModal")); playWrong(); vibrate(); } document.getElementById("equationInput").value=""; document.getElementById("feedbackMsg").innerHTML=""; }
+    function showStats() { if (!currentPlayer) { showToast("No active profile"); return; } let p = currentPlayer; let accuracy = p.totalAttempts ? Math.round((p.totalCorrect || 0) / p.totalAttempts * 100) : 0; let html = `<div class="stat-block"><div class="stat-block-title">STATS</div><div class="stats-grid"><div class="stat-item"><div class="stat-number">${p.username}</div><div class="stat-label">USER</div></div><div class="stat-item"><div class="stat-number">${p.highScore||0}</div><div class="stat-label">HIGH SCORE</div></div><div class="stat-item"><div class="stat-number">${accuracy}%</div><div class="stat-label">ACCURACY</div></div></div></div>`; document.getElementById("statsContent").innerHTML = html; openModalWithPause(document.getElementById("statsModal")); }
+    function showLeaderboard() { let sorted = Object.values(playersDB).sort((a,b) => (b.highScore||0) - (a.highScore||0)).slice(0,15); let html = sorted.length ? `<table class="leaderboard-table"><thead><tr><th>#</th><th>PLAYER</th><th>SCORE</th></tr></thead><tbody>`+sorted.map((p,idx)=>`<tr><td>${idx+1}</td><td>${p.username}</td><td>${p.highScore||0}</td></tr>`).join('')+`</tbody></table>`:`<div>No scores yet.</div>`; document.getElementById("leaderboardList").innerHTML = html; openModalWithPause(document.getElementById("leaderboardModal")); }
+    function register(){ let name=document.getElementById("regName").value.trim(), email=document.getElementById("regEmail").value.trim(), age=parseInt(document.getElementById("regAge").value), password=document.getElementById("regPassword").value; if(!name||!email.includes("@gmail.com")||isNaN(age)||age<5||age>100||!password){ showToast("Valid data required"); return; } let diff=getDifficultyByAge(age); let newPlayer={username:name,email,age,difficulty:diff,highScore:0,totalScore:0,gamesPlayed:0,currentLevel:1,currentScore:0,totalCorrect:0,totalAttempts:0,highestLevel:1,password:password}; playersDB[name]=newPlayer; savePlayers(); currentPlayer=newPlayer; closeModalAndResume(document.getElementById("registerModal")); updateWelcomeDisplay(); showToast(`Welcome ${name}!`); document.getElementById("regName").value=""; document.getElementById("regEmail").value=""; document.getElementById("regAge").value=""; document.getElementById("regPassword").value=""; }
+    function launchGameWithInstructions(profile, isDaily) { currentPlayer = profile; isDailyMode = isDaily; gameActive = false; if(timerInterval) clearInterval(timerInterval); const instModal = document.getElementById("instructionsModal"); const startGame = () => { closeModalAndResume(instModal); gameActive = true; paused = false; currentLevel = profile.currentLevel || 1; currentScore = profile.currentScore || 0; comboMultiplier = 1; attemptsHistory = []; if(isDailyMode){ let today=new Date().toISOString().slice(0,10); dailyAlreadyCompletedToday = (localStorage.getItem(`daily_completed_${profile.username}`) === today); let {nums,target}=generateNumbersAndTarget({numRange:25, numbersCount:4}); currentNumbers=nums; currentTarget=target; document.getElementById("numbersDisplay").innerHTML=`Numbers: ${nums.join("   ")}`; document.getElementById("targetDisplay").innerHTML=`Target: ${target}`; timeLeft=45; document.getElementById("gameTime").innerText=timeLeft; } else { refreshGameNumbers(); } // Check marathon on launch if already level 10+
+            checkMarathonAchievement();
+            document.getElementById("gameScreen").classList.add("active"); document.getElementById("menuScreen").classList.remove("active"); if(gameSettings.musicEnabled && !musicIsPlaying) startGuitarMusic(); if(gameActive && !paused && !timerPausedByModal) startTimer(); }; document.getElementById("startGameConfirmBtn").onclick = startGame; openModalWithPause(instModal); }
+    function stopMusicAndReturnToMenu() { gameActive=false; if(timerInterval) clearInterval(timerInterval); document.getElementById("gameScreen").classList.remove("active"); document.getElementById("menuScreen").classList.add("active"); isDailyMode=false; stopGuitarMusic(); }
+    function closeCorrectModalAndContinue(){ closeModalAndResume(document.getElementById("correctModal")); savePlayers(); updateGameUI(); if(isDailyMode){ showToast("Daily completed! Returning to menu."); stopMusicAndReturnToMenu(); return; } refreshGameNumbers(); if(gameActive && !paused && !timerPausedByModal && !modalOpenCheck()) startTimer(); }
+    function triggerConfetti() { const canvas = document.getElementById("confettiCanvas"); const ctx = canvas.getContext("2d"); canvas.width = window.innerWidth; canvas.height = window.innerHeight; let particles = []; for(let i=0;i<100;i++) { particles.push({ x:Math.random()*canvas.width, y:Math.random()*canvas.height-canvas.height, size:Math.random()*6+3, color:`hsl(${Math.random()*360},80%,60%)`, speedY:Math.random()*8+5, speedX:(Math.random()-0.5)*4, rotation:Math.random()*360 }); } let animFrame; function draw() { if(!canvas.parentNode) return; ctx.clearRect(0,0,canvas.width,canvas.height); let anyVisible=false; for(let p of particles) { p.y+=p.speedY; p.x+=p.speedX; p.rotation+=5; if(p.y<canvas.height+50) anyVisible=true; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rotation*Math.PI/180); ctx.fillStyle=p.color; ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size); ctx.restore(); } if(anyVisible) animFrame=requestAnimationFrame(draw); else cancelAnimationFrame(animFrame); } draw(); setTimeout(()=>{ if(animFrame) cancelAnimationFrame(animFrame); ctx.clearRect(0,0,canvas.width,canvas.height); },1200); }
+    function showFloatingPoints(points, x, y) { let div = document.createElement("div"); div.className = "floating-points"; div.innerText = `+${points}`; div.style.left = (x || window.innerWidth/2) + "px"; div.style.top = (y || window.innerHeight/2 - 40) + "px"; document.body.appendChild(div); setTimeout(()=>div.remove(),800); }
+    function updateSoundToggleUI() { let toggle=document.getElementById("gameSoundToggle"); if(toggle) toggle.innerHTML=gameSettings.soundEnabled?"🔊":"🔇"; }
+    function saveAchievements(){ localStorage.setItem("nlp_achievements",JSON.stringify(achievements)); }
+    function showAchievements() { let html=`<div class="achievements-grid">
+                <div class="achievement-card ${achievements.centurion?'achievement-unlocked':'achievement-locked'}"><div class="achievement-icon"></div><div class="achievement-info"><strong>Century Club</strong><br>Score 100+ points</div><div class="achievement-badge-check">${achievements.centurion?'✓':''}</div></div>
+                <div class="achievement-card ${achievements.comboKing?'achievement-unlocked':'achievement-locked'}"><div class="achievement-icon"></div><div class="achievement-info"><strong>Combo King</strong><br>3x multiplier</div><div class="achievement-badge-check">${achievements.comboKing?'✓':''}</div></div>
+                <div class="achievement-card ${achievements.speedster?'achievement-unlocked':'achievement-locked'}"><div class="achievement-icon"></div><div class="achievement-info"><strong>Speedster</strong><br>≤5 sec left</div><div class="achievement-badge-check">${achievements.speedster?'✓':''}</div></div>
+                <div class="achievement-card ${achievements.marathonMaster?'achievement-unlocked':'achievement-locked'}"><div class="achievement-icon"></div><div class="achievement-info"><strong>Marathon Master</strong><br>Reach level 10</div><div class="achievement-badge-check">${achievements.marathonMaster?'✓':''}</div></div>
+            </div>`; document.getElementById("achievementsList").innerHTML = html; openModalWithPause(document.getElementById("achievementsModal")); }
+    function showHistoryModal(){ if(!currentPlayer){ showToast("No active profile"); return; } let html=attemptsHistory.length?attemptsHistory.map((a,i)=>`${i+1}. ${a}`).join("<br>"):"No attempts yet."; document.getElementById("historyModalContent").innerHTML=html; openModalWithPause(document.getElementById("historyModal")); }
+    function buyPowerUp(type){ if(!currentPlayer){ showToast("Login first"); return; } if(type==="double" && currentScore>=50){ showConfirm("Buy Double Points","Spend 50 points?",()=>{ currentScore-=50; powerupDouble=true; savePlayers(); updateGameUI(); showToast("Double points activated!"); vibrate(); }); } else if(type==="time" && currentScore>=30){ showConfirm("Buy Extra Time","Spend 30 points for +10s?",()=>{ currentScore-=30; powerupExtraTime=true; timeLeft+=10; document.getElementById("gameTime").innerText=timeLeft; let percent=(timeLeft/levelParams.timeLimit)*100; document.getElementById("timerProgress").style.width=Math.max(0,percent)+"%"; showToast("+10 seconds!"); savePlayers(); updateGameUI(); vibrate(); }); } else if(type==="hint" && currentScore>=20){ showConfirm("Buy Free Hint","Spend 20 points?",()=>{ currentScore-=20; showHint(); savePlayers(); updateGameUI(); }); } else showToast("Not enough points!"); }
+    function showConfirm(title, msg, onYes) { document.getElementById("confirmTitle").innerText = title; document.getElementById("confirmMsg").innerHTML = msg; openModalWithPause(document.getElementById("confirmModal")); const yesBtn = document.getElementById("confirmYes"), noBtn = document.getElementById("confirmNo"); const handler = (result) => { if (result && onYes) onYes(); closeModalAndResume(document.getElementById("confirmModal")); }; yesBtn.onclick = () => handler(true); noBtn.onclick = () => handler(false); }
+    
+    function reloadCurrentAccount() { if(gameActive) { showToast("Cannot reload while in game. Quit first."); return; } if(!currentPlayer) { showSimpleAlert("No Active Profile", "Create or load profile first."); return; } document.getElementById("reloadUsernameDisplay").innerText = currentPlayer.username; openModalWithPause(document.getElementById("reloadPasswordModal")); }
+    function confirmReload() { let pwd=document.getElementById("reloadPasswordInput").value; if(currentPlayer && playersDB[currentPlayer.username] && (playersDB[currentPlayer.username].password===pwd || (!playersDB[currentPlayer.username].password && pwd===""))){ currentPlayer=playersDB[currentPlayer.username]; updateWelcomeDisplay(); showSimpleAlert("Success", "Account reloaded!"); closeModalAndResume(document.getElementById("reloadPasswordModal")); } else showSimpleAlert("Error", "Wrong password."); }
+    function showSimpleAlert(title, message) { document.getElementById("alertTitle").innerText = title; document.getElementById("alertMessage").innerText = message; openModalWithPause(document.getElementById("simpleAlertModal")); }
+    function initEventListeners() {
+        document.getElementById("menuSettingsBtn").onclick=()=>openModalWithPause(document.getElementById("settingsModal"));
+        document.getElementById("menuStatsBtn").onclick=()=>{ playClick(); showStats(); };
+        document.getElementById("menuProfileBtn").onclick=()=>openModalWithPause(document.getElementById("registerModal"));
+        document.getElementById("menuAchievementsBtn").onclick=()=>{ playClick(); showAchievements(); };
+        document.getElementById("playBtn").onclick=()=>{ playClick(); initAudio(); if(currentPlayer) launchGameWithInstructions(currentPlayer, false); else openModalWithPause(document.getElementById("registerModal")); };
+        document.getElementById("dailyBtn").onclick=()=>{ playClick(); if(currentPlayer) launchGameWithInstructions(currentPlayer, true); else showToast("Register first"); };
+        document.getElementById("tutorialBtn").onclick=()=>{ playClick(); openModalWithPause(document.getElementById("instructionsModal")); };
+        document.getElementById("leaderboardBtn").onclick=()=>{ playClick(); showLeaderboard(); };
+        document.getElementById("storeBtn").onclick=()=>openModalWithPause(document.getElementById("storeModal"));
+        document.getElementById("gameMenuBtn").onclick=()=>{ playClick(); stopMusicAndReturnToMenu(); };
+        document.getElementById("gameSettingsBtn").onclick=()=>openModalWithPause(document.getElementById("settingsModal"));
+        document.getElementById("checkBtn").onclick=checkAnswer;
+        document.getElementById("clearBtn").onclick=()=>{ document.getElementById("equationInput").value=""; playClick(); };
+        document.getElementById("hintBtn").onclick=showHint;
+        document.getElementById("newNumbersBtn").onclick=()=>{ if(gameActive && !isDailyMode) { refreshGameNumbers(); playClick(); } else { showToast(isDailyMode ? "Cannot change daily" : "Start game first"); } };
+        document.getElementById("pauseGameBtn").onclick=()=>{ if(!gameActive) return; if(timerInterval) clearInterval(timerInterval); paused=true; openModalWithPause(document.getElementById("pauseModal")); };
+        document.getElementById("resumeGameBtn").onclick=()=>{ paused=false; closeModalAndResume(document.getElementById("pauseModal")); if(gameActive && !paused && !timerPausedByModal) startTimer(); };
+        document.getElementById("pauseQuitBtn").onclick=()=>{ stopMusicAndReturnToMenu(); closeModalAndResume(document.getElementById("pauseModal")); };
+        document.getElementById("historyBtn").onclick=showHistoryModal;
+        document.getElementById("profileGameBtn").onclick=showStats;
+        document.getElementById("quitGameBtn").onclick=()=>{ stopMusicAndReturnToMenu(); playClick(); };
+        document.getElementById("retryLevelBtn").onclick=()=>{ closeModalAndResume(document.getElementById("timeoutModal")); if(currentPlayer){ gameActive=true; paused=false; refreshGameNumbers(); } };
+        document.getElementById("closeHintBtn").onclick=()=>closeModalAndResume(document.getElementById("hintModal"));
+        document.getElementById("nextLevelBtn").onclick=closeCorrectModalAndContinue;
+        document.getElementById("tryAgainBtn").onclick=()=>{ closeModalAndResume(document.getElementById("wrongModal")); if(gameActive && !paused && !timerPausedByModal && !modalOpenCheck()) startTimer(); };
+        document.getElementById("saveSettingsBtn").onclick=()=>{ desiredSfxVolume = document.getElementById("sfxVolumeSlider").value/100; desiredMusicVolume = document.getElementById("musicVolumeSlider").value/100; gameSettings.darkMode = document.getElementById("darkToggle").checked; gameSettings.strictMode = document.getElementById("strictToggle").checked; gameSettings.hintsEnabled = document.getElementById("hintsToggle").checked; gameSettings.timerSpeed = parseFloat(document.getElementById("timerSpeedSlider").value); gameSettings.confirmActions = document.getElementById("confirmActionsToggle").checked; gameSettings.vibrationEnabled = document.getElementById("vibrationToggle").checked; gameSettings.manualDifficulty = document.getElementById("manualDifficulty").value; saveSettings(); if(currentPlayer && !isDailyMode) refreshGameNumbers(); closeModalAndResume(document.getElementById("settingsModal")); showToast("Settings saved"); if (gameSettings.soundEnabled && gameSettings.musicEnabled && !musicIsPlaying && gameActive) startGuitarMusic(); else if (!gameSettings.soundEnabled && musicIsPlaying) stopGuitarMusic(); playClick(); };
+        document.getElementById("registerBtn").onclick=()=>{ playClick(); register(); };
+        document.getElementById("loadProfileBtnOpen").onclick=()=>{ playClick(); let container=document.getElementById("existingProfilesList"); let usernames=Object.keys(playersDB); container.innerHTML=usernames.length?usernames.map(u=>`<div class='profile-item' data-username='${u}'>${u}</div>`).join(''):"<div>No profiles</div>"; document.querySelectorAll("#existingProfilesList .profile-item").forEach(el=>el.addEventListener("click",()=>document.getElementById("loadUsernameInput").value=el.dataset.username)); closeModalAndResume(document.getElementById("registerModal")); openModalWithPause(document.getElementById("loadProfileModal")); };
+        document.getElementById("confirmLoadBtn").onclick=()=>{ let u=document.getElementById("loadUsernameInput").value.trim(); let pwd=document.getElementById("loadPasswordInput").value; if(u && playersDB[u] && (playersDB[u].password===pwd || (!playersDB[u].password && pwd===""))){ currentPlayer=playersDB[u]; closeModalAndResume(document.getElementById("loadProfileModal")); updateWelcomeDisplay(); showToast(`Welcome back ${u}!`); } else showToast("Invalid credentials"); };
+        document.getElementById("cancelLoadBtn").onclick=()=>{ closeModalAndResume(document.getElementById("loadProfileModal")); };
+        document.getElementById("resetProgressBtn").onclick=()=>{ showConfirm("Reset Progress","Reset all stats?",()=>{ if(currentPlayer){ currentPlayer.currentLevel=1; currentPlayer.currentScore=0; currentPlayer.totalScore=0; currentPlayer.highScore=0; currentPlayer.totalCorrect=0; currentPlayer.totalAttempts=0; currentPlayer.highestLevel=1; savePlayers(); if(gameActive){ currentLevel=1; currentScore=0; refreshGameNumbers(); updateGameUI(); } showToast("Progress reset!"); closeModalAndResume(document.getElementById("statsModal")); } }); };
+        document.getElementById("gameSoundToggle").onclick = () => { gameSettings.soundEnabled = !gameSettings.soundEnabled; gameSettings.musicEnabled = gameSettings.soundEnabled; if(gameSettings.soundEnabled) { gameSettings.sfxVolume = desiredSfxVolume; gameSettings.musicVolume = desiredMusicVolume; if (!musicIsPlaying && gameActive) startGuitarMusic(); } else { desiredSfxVolume = gameSettings.sfxVolume; desiredMusicVolume = gameSettings.musicVolume; gameSettings.sfxVolume = 0; gameSettings.musicVolume = 0; stopGuitarMusic(); } updateSFXVolume(); updateMusicVolume(); document.getElementById("gameSoundToggle").innerHTML=gameSettings.soundEnabled?"🔊":"🔇"; saveSettings(); };
+        document.getElementById("buyDoublePoints").onclick=()=>buyPowerUp("double");
+        document.getElementById("buyExtraTime").onclick=()=>buyPowerUp("time");
+        document.getElementById("buyHintFree").onclick=()=>buyPowerUp("hint");
+        document.getElementById("reloadAccountBtn").onclick=reloadCurrentAccount;
+        document.getElementById("reloadAccountFromStatsBtn").onclick=()=>{ reloadCurrentAccount(); closeModalAndResume(document.getElementById("statsModal")); };
+        document.getElementById("confirmReloadBtn").onclick=confirmReload;
+        document.getElementById("cancelReloadBtn").onclick=()=>{ closeModalAndResume(document.getElementById("reloadPasswordModal")); };
+        document.getElementById("alertOkBtn").onclick=()=>closeModalAndResume(document.getElementById("simpleAlertModal"));
+        document.querySelectorAll(".modal .close-modal, .modal .close-modal-btn").forEach(btn=>{ btn.addEventListener("click",(e)=>{ let modal = btn.closest(".modal"); if(modal && modal.id !== "pauseModal") closeModalAndResume(modal); else if(modal && modal.id === "pauseModal") { paused=false; closeModalAndResume(modal); if(gameActive && !paused && !timerPausedByModal) startTimer(); } playClick(); }); });
+        document.getElementById("timerSpeedSlider").oninput=e=>document.getElementById("speedVal").innerText=e.target.value;
+        document.getElementById("regAge").addEventListener("input",()=>{ let a=parseInt(document.getElementById("regAge").value); let p=document.getElementById("difficultyPreview"); if(!isNaN(a)&&a>=5&&a<=100) p.innerHTML=`Difficulty: ${getDifficultyByAge(a)}`; else p.innerHTML=" Enter age (5-100)"; });
+        document.getElementById("tutorialOkBtn").onclick = () => closeModalAndResume(document.getElementById("instructionsModal"));
+        document.getElementById("explicitCreateAccountBtn").onclick = () => openModalWithPause(document.getElementById("registerModal"));
+        initPasswordVisibility();
+    }
+    function initPasswordVisibility() {
+        const showReg=document.getElementById("showRegPwd"), regPwd=document.getElementById("regPassword"); if(showReg) showReg.onchange=()=>regPwd.type=showReg.checked?'text':'password';
+        const showLoad=document.getElementById("showLoadPwd"), loadPwd=document.getElementById("loadPasswordInput"); if(showLoad) showLoad.onchange=()=>loadPwd.type=showLoad.checked?'text':'password';
+        const showReload=document.getElementById("showReloadPwd"), reloadPwd=document.getElementById("reloadPasswordInput"); if(showReload) showReload.onchange=()=>reloadPwd.type=showReload.checked?'text':'password';
+    }
+    const splashDiv=document.getElementById("splashScreen");
+    function removeSplashAndReveal(){ if(splashDiv){ splashDiv.classList.add("fade-out"); setTimeout(()=>{ splashDiv.style.display="none"; },800); if(soundCtx && soundCtx.state === 'suspended') soundCtx.resume(); if(musicCtx && musicCtx.state === 'suspended') musicCtx.resume(); } }
+    splashDiv.addEventListener("click",removeSplashAndReveal);
+    loadData(); initEventListeners(); initAudio(); if(!currentPlayer) setTimeout(()=>showToast("Create account or load profile!",2500),1200);
+</script>
+</body>
+</html>
